@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Impostor Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-shape shape-one"></div>
+  <div class="background-shape shape-two"></div>
+  <div class="background-shape shape-three"></div>
+
+  <div class="app-shell">
+    <header class="hero-card">
+      <div>
+        <p class="eyebrow">English Speaking Game</p>
+        <h1>The Impostor Game</h1>
+        <p class="hero-text">
+          Describe the secret word with past and future tense. Listen carefully. Find the impostor.
+        </p>
+      </div>
+      <div class="hero-icons" aria-hidden="true">
+        <span>🕵️</span>
+        <span>📚</span>
+        <span>🗳️</span>
+      </div>
+    </header>
+
+    <section class="score-panel">
+      <div class="score-panel-header">
+        <h2>Score Board</h2>
+        <button id="reset-scores-btn" class="secondary-button" type="button">Reset scores</button>
+      </div>
+      <div id="scoreboard" class="scoreboard"></div>
+    </section>
+
+    <main class="game-panel">
+      <section id="setup-screen" class="screen active">
+        <div class="panel-grid">
+          <article class="card">
+            <h2>Players</h2>
+            <p class="small-text">Choose 3, 4, or 5 players, then change the names if you want.</p>
+            <div id="player-count-buttons" class="button-row">
+              <button class="count-button" data-count="3" type="button">3 players</button>
+              <button class="count-button selected" data-count="4" type="button">4 players</button>
+              <button class="count-button" data-count="5" type="button">5 players</button>
+            </div>
+            <div class="player-form">
+              <label>
+                Player 1
+                <input id="player-0" type="text" maxlength="18" value="Player 1">
+              </label>
+              <label>
+                Player 2
+                <input id="player-1" type="text" maxlength="18" value="Player 2">
+              </label>
+              <label>
+                Player 3
+                <input id="player-2" type="text" maxlength="18" value="Player 3">
+              </label>
+              <label>
+                Player 4
+                <input id="player-3" type="text" maxlength="18" value="Player 4">
+              </label>
+              <label>
+                Player 5
+                <input id="player-4" type="text" maxlength="18" value="Player 5">
+              </label>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Round Time</h2>
+            <p class="small-text">Choose how long the speaking round lasts.</p>
+            <div id="time-buttons" class="button-row">
+              <button class="time-button selected" data-time="30" type="button">30 sec</button>
+              <button class="time-button" data-time="45" type="button">45 sec</button>
+              <button class="time-button" data-time="60" type="button">60 sec</button>
+            </div>
+
+            <h3>Categories</h3>
+            <p class="small-text">Pick the categories you want to use in the game.</p>
+            <div class="button-row">
+              <button id="select-all-categories-btn" class="secondary-button" type="button">Select all</button>
+              <button id="clear-categories-btn" class="secondary-button" type="button">Clear all</button>
+            </div>
+            <div id="category-list" class="category-list" aria-label="Categories"></div>
+            <p id="category-warning" class="warning-text" hidden>Please select at least one category.</p>
+          </article>
+        </div>
+
+        <article class="card wide-card">
+          <div class="help-header">
+            <div>
+              <h2>Sentence Help</h2>
+              <p class="small-text">Use easy English with past and future tense.</p>
+            </div>
+            <button id="start-game-btn" class="primary-button" type="button">Start Round 1</button>
+          </div>
+          <div class="help-grid">
+            <div class="help-card">
+              <span>🕓</span>
+              <p>Yesterday I saw one.</p>
+            </div>
+            <div class="help-card">
+              <span>🌟</span>
+              <p>I will use it tomorrow.</p>
+            </div>
+            <div class="help-card">
+              <span>🍽️</span>
+              <p>I ate it last week.</p>
+            </div>
+            <div class="help-card">
+              <span>🚌</span>
+              <p>I am going to ride it tomorrow.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="reveal-screen" class="screen">
+        <article class="card reveal-card">
+          <div class="phase-badge">Phase 1: Secret Role</div>
+          <p id="reveal-progress" class="round-progress"></p>
+          <h2 id="reveal-player-name"></h2>
+          <p id="reveal-instruction" class="small-text"></p>
+
+          <div id="role-card" class="role-card hidden-role">
+            <p id="role-label" class="role-label">Ready?</p>
+            <p id="role-text" class="role-text">Tap the button to see the secret role.</p>
+          </div>
+
+          <div class="button-stack">
+            <button id="reveal-role-btn" class="primary-button" type="button">Reveal role</button>
+            <button id="next-reveal-btn" class="secondary-button" type="button" disabled>Hide and pass</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="turn-screen" class="screen">
+        <article class="card">
+          <div class="phase-badge">Phase 2: Speak</div>
+          <div class="turn-topbar">
+            <div>
+              <p class="small-text">Current speaker</p>
+              <h2 id="turn-player-name"></h2>
+            </div>
+            <div class="timer-box">
+              <span>⏰</span>
+              <strong id="timer-display">00:30</strong>
+            </div>
+          </div>
+
+          <p class="turn-copy">
+            Say one clue sentence. Try to use the past tense or the future tense.
+          </p>
+
+          <div id="turn-order" class="turn-order"></div>
+
+          <div class="help-grid">
+            <div class="help-card">
+              <span>🗣️</span>
+              <p>Yesterday I used it.</p>
+            </div>
+            <div class="help-card">
+              <span>🔮</span>
+              <p>I will see one tomorrow.</p>
+            </div>
+            <div class="help-card">
+              <span>📅</span>
+              <p>I am going to eat it next week.</p>
+            </div>
+          </div>
+
+          <div class="button-row spread">
+            <button id="timer-toggle-btn" class="secondary-button" type="button">Pause timer</button>
+            <button id="next-turn-btn" class="primary-button" type="button">Next speaker</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="vote-screen" class="screen">
+        <article class="card">
+          <div class="phase-badge">Phase 3: Vote</div>
+          <p id="vote-progress" class="round-progress"></p>
+          <h2 id="vote-player-name"></h2>
+          <p class="small-text">Choose who you think is the impostor.</p>
+          <div id="vote-buttons" class="vote-grid"></div>
+        </article>
+      </section>
+
+      <section id="results-screen" class="screen">
+        <article class="card">
+          <div class="phase-badge">Round Results</div>
+          <h2 id="results-title"></h2>
+          <p id="results-summary" class="results-summary"></p>
+
+          <div class="results-grid">
+            <div class="results-box">
+              <h3>Secret Word</h3>
+              <p id="result-word"></p>
+            </div>
+            <div class="results-box">
+              <h3>Impostor</h3>
+              <p id="result-impostor"></p>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <div class="results-box">
+              <h3>Votes</h3>
+              <div id="vote-summary"></div>
+            </div>
+            <div class="results-box">
+              <h3>Points This Round</h3>
+              <div id="points-summary"></div>
+            </div>
+          </div>
+
+          <div class="button-row spread">
+            <button id="play-again-btn" class="primary-button" type="button">Play next round</button>
+            <button id="new-game-btn" class="secondary-button" type="button">Back to setup</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
